@@ -107,7 +107,6 @@ Runtime exports include:
 - `createDealPayOutRequest(...)`
 - `createFxCalculationRequest(...)`
 
-`DealSubtypes` contains the full payment-method / invoice-type set aligned with `nodejs-secure-api`, and is also used for `getBanks({ tag })`.
 
 ## Examples
 
@@ -116,8 +115,6 @@ Ready-to-run examples are available in `examples/config.js`, `examples/credentia
 Run `npm run build` before launching the local examples, because they use the compiled `lib/cjs` output.
 
 ## Available currencies
-
-`Currencies` is aligned with `nodejs-secure-api` and includes:
 
 ```text
 USDT EUR USD TRY CNY JPY GEL AZN INR AED KZT UZS TJS EGP PKR IDR BDT GBP RUB
