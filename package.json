@@ -1,0 +1,62 @@
+{
+  "name": "@paymentsgate/easy-api-nodejs",
+  "version": "1.0.0",
+  "description": "PaymentsGate Easy API client",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./lib/esm/types/index.d.ts",
+        "default": "./lib/esm/index.mjs"
+      },
+      "require": {
+        "types": "./lib/cjs/types/index.d.ts",
+        "default": "./lib/cjs/index.js"
+      }
+    }
+  },
+  "types": "./lib/cjs/types/index.d.ts",
+  "main": "./lib/cjs/index.js",
+  "files": [
+    "lib/**/*"
+  ],
+  "scripts": {
+    "clean": "rm -rf ./lib",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs",
+    "build:esm": "tsc -p ./configs/tsconfig.esm.json && mv ./lib/esm/index.js ./lib/esm/index.mjs && node -e \"require('fs').writeFileSync('./lib/esm/package.json', JSON.stringify({ type: 'module' }, null, 2))\"",
+    "build:cjs": "tsc -p ./configs/tsconfig.cjs.json",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "directories": {
+    "example": "examples",
+    "lib": "lib"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "typescript": "^5.6.3"
+  },
+  "release": {
+    "branches": [
+      "main"
+    ]
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paymentsgate/easy-api-nodejs.git"
+  },
+  "keywords": [
+    "paymentsgate",
+    "nodejs"
+  ],
+  "author": "Payments Gate",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/paymentsgate/easy-api-nodejs/issues"
+  },
+  "homepage": "https://github.com/paymentsgate/easy-api-nodejs#readme"
+}
